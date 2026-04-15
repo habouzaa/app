@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Prep+">
+  <meta name="theme-color" content="#F2F2F7">
+  <meta name="description" content="Préparez vos entretiens MBB avec Prep+">
+  <title>Prep+</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== HOME ==================== -->
+  <div id="screen-home" class="screen active">
+    <div class="home-header">
+      <span class="eyebrow">Consulting Prep</span>
+      <h1 class="home-title">Prep<span class="accent">+</span></h1>
+      <p class="home-subtitle">Entraîne-toi pour les entretiens MBB</p>
+    </div>
+
+    <nav class="home-modules">
+      <button class="module-card" data-module="calcul">
+        <div class="module-icon">⚡</div>
+        <div class="module-info">
+          <h2>Calcul Mental</h2>
+          <p>60 secondes de calculs intensifs</p>
+        </div>
+        <span class="module-chevron">›</span>
+      </button>
+
+      <button class="module-card" data-module="cabinets">
+        <div class="module-icon">🏢</div>
+        <div class="module-info">
+          <h2>Flashcards — Cabinets</h2>
+          <p>Historique, valeurs & culture MBB</p>
+        </div>
+        <span class="module-chevron">›</span>
+      </button>
+
+      <button class="module-card" data-module="chiffres">
+        <div class="module-icon">📊</div>
+        <div class="module-info">
+          <h2>Flashcards — Chiffres</h2>
+          <p>Les ordres de grandeur essentiels</p>
+        </div>
+        <span class="module-chevron">›</span>
+      </button>
+    </nav>
+
+    <p class="home-footer">McKinsey · BCG · Bain</p>
+  </div>
+
+
+  <!-- ==================== CALCUL MENTAL ==================== -->
+  <div id="screen-calcul" class="screen">
+    <div class="nav-bar">
+      <button class="back-btn" data-back="home">‹ Retour</button>
+      <div id="calcul-timer" class="timer-badge">60</div>
+    </div>
+
+    <div class="calcul-body">
+      <div class="live-score">
+        <span class="live-score-item correct-color">✓ <span id="score-correct">0</span></span>
+        <span class="live-score-sep">·</span>
+        <span class="live-score-item wrong-color">✗ <span id="score-wrong">0</span></span>
+      </div>
+
+      <div id="calcul-question" class="question-display">—</div>
+
+      <div class="answer-area">
+        <input
+          id="calcul-input"
+          type="text"
+          inputmode="numeric"
+          class="answer-input"
+          placeholder="Réponse"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        >
+        <button id="skip-btn" class="skip-btn">Passer →</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== CALCUL — SCORE ==================== -->
+  <div id="screen-calcul-score" class="screen">
+    <div class="score-screen">
+      <div class="score-emoji" id="score-emoji">🎯</div>
+      <h2 class="score-title">Temps écoulé !</h2>
+      <p class="score-sub" id="score-sub">Voici tes résultats</p>
+
+      <div class="score-grid">
+        <div class="score-block">
+          <span class="score-number correct-color" id="final-correct">0</span>
+          <span class="score-label">Correctes</span>
+        </div>
+        <div class="score-divider"></div>
+        <div class="score-block">
+          <span class="score-number wrong-color" id="final-wrong">0</span>
+          <span class="score-label">Passées</span>
+        </div>
+      </div>
+
+      <button class="primary-btn" data-nav="home">Retour à l'accueil</button>
+    </div>
+  </div>
+
+
+  <!-- ==================== FLASHCARDS (shared) ==================== -->
+  <div id="screen-flashcards" class="screen">
+    <div class="nav-bar">
+      <button class="back-btn" data-back="home">‹ Retour</button>
+      <h2 id="flashcards-title" class="nav-title">Cabinets</h2>
+      <div class="nav-right-spacer"></div>
+    </div>
+
+    <div class="flashcards-body">
+      <p class="tap-hint">Tapez la carte pour la retourner</p>
+
+      <div id="card-scene" class="card-scene" role="button" aria-label="Retourner la carte" tabindex="0">
+        <div id="card" class="card">
+          <div class="card-face card-front">
+            <span class="card-label">Question</span>
+            <p id="card-recto" class="card-text">…</p>
+          </div>
+          <div class="card-face card-back">
+            <span class="card-label">Réponse</span>
+            <p id="card-verso" class="card-text">…</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-counter">
+        <span id="card-counter-text">Carte 1</span>
+      </div>
+
+      <button id="next-card-btn" class="primary-btn">Suivant →</button>
+    </div>
+  </div>
+
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
