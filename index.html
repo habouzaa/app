@@ -7,92 +7,76 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Prep+">
   <meta name="theme-color" content="#F2F2F7">
-  <meta name="description" content="Préparez vos entretiens MBB avec Prep+">
   <title>Prep+</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ==================== HOME ==================== -->
-  <div id="screen-home" class="screen active">
-    <div class="home-header">
-      <span class="eyebrow">Consulting Prep</span>
-      <h1 class="home-title">Prep<span class="accent">+</span></h1>
-      <p class="home-subtitle">Entraîne-toi pour les entretiens MBB</p>
+  <!-- ==================== TO DO ==================== -->
+  <div id="screen-todo" class="screen tab-screen active">
+    <div class="screen-header">
+      <div class="header-top">
+        <h1 class="screen-title" id="todo-day-name">—</h1>
+        <span class="progress-badge" id="todo-progress-badge">0 / 0</span>
+      </div>
+      <p class="screen-date" id="todo-date-label">—</p>
     </div>
-
-    <nav class="home-modules">
-      <button class="module-card" data-module="calcul">
-        <div class="module-icon">⚡</div>
-        <div class="module-info">
-          <h2>Calcul Mental</h2>
-          <p>60 secondes de calculs intensifs</p>
-        </div>
-        <span class="module-chevron">›</span>
-      </button>
-
-      <button class="module-card" data-module="cabinets">
-        <div class="module-icon">🏢</div>
-        <div class="module-info">
-          <h2>Flashcards — Cabinets</h2>
-          <p>Historique, valeurs & culture MBB</p>
-        </div>
-        <span class="module-chevron">›</span>
-      </button>
-
-      <button class="module-card" data-module="chiffres">
-        <div class="module-icon">📊</div>
-        <div class="module-info">
-          <h2>Flashcards — Chiffres</h2>
-          <p>Les ordres de grandeur essentiels</p>
-        </div>
-        <span class="module-chevron">›</span>
-      </button>
-    </nav>
-
-    <p class="home-footer">McKinsey · BCG · Bain</p>
+    <div class="todo-list" id="todo-list">
+      <!-- Généré par app.js -->
+    </div>
   </div>
 
 
-  <!-- ==================== CALCUL MENTAL ==================== -->
-  <div id="screen-calcul" class="screen">
-    <div class="nav-bar">
-      <button class="back-btn" data-back="home">‹ Retour</button>
-      <div id="calcul-timer" class="timer-badge">60</div>
+  <!-- ==================== CALCULS ==================== -->
+  <div id="screen-calcul" class="screen tab-screen">
+
+    <!-- Idle -->
+    <div id="calcul-idle">
+      <div class="calcul-idle-content">
+        <p class="idle-eyebrow">Exercice chronométré</p>
+        <h2 class="idle-title">Calcul Mental</h2>
+        <p class="idle-sub">60 secondes · Additions, soustractions,<br>multiplications, divisions, pourcentages</p>
+        <button id="start-calcul-btn" class="primary-btn">Démarrer</button>
+      </div>
     </div>
 
-    <div class="calcul-body">
-      <div class="live-score">
-        <span class="live-score-item correct-color">✓ <span id="score-correct">0</span></span>
-        <span class="live-score-sep">·</span>
-        <span class="live-score-item wrong-color">✗ <span id="score-wrong">0</span></span>
+    <!-- Actif (caché par défaut) -->
+    <div id="calcul-active" class="hidden">
+      <div class="nav-bar">
+        <button id="calcul-abort-btn" class="back-btn">Abandonner</button>
+        <div id="calcul-timer" class="timer-badge">60</div>
       </div>
-
-      <div id="calcul-question" class="question-display">—</div>
-
-      <div class="answer-area">
-        <input
-          id="calcul-input"
-          type="text"
-          inputmode="numeric"
-          class="answer-input"
-          placeholder="Réponse"
-          autocomplete="off"
-          autocorrect="off"
-          spellcheck="false"
-        >
-        <button id="skip-btn" class="skip-btn">Passer →</button>
+      <div class="calcul-body">
+        <div class="live-score">
+          <span class="live-score-item correct-color"><span id="score-correct">0</span> correctes</span>
+          <span class="live-score-sep">·</span>
+          <span class="live-score-item wrong-color"><span id="score-wrong">0</span> passées</span>
+        </div>
+        <div id="calcul-question" class="question-display">—</div>
+        <div class="answer-area">
+          <input
+            id="calcul-input"
+            type="text"
+            inputmode="numeric"
+            class="answer-input"
+            placeholder="Réponse"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          >
+          <button id="skip-btn" class="skip-btn">Passer</button>
+        </div>
       </div>
     </div>
   </div>
 
 
-  <!-- ==================== CALCUL — SCORE ==================== -->
-  <div id="screen-calcul-score" class="screen">
+  <!-- ==================== CALCULS — SCORE (écran superposé) ==================== -->
+  <div id="screen-calcul-score" class="screen pushed-screen">
     <div class="score-screen">
-      <div class="score-emoji" id="score-emoji">🎯</div>
-      <h2 class="score-title">Temps écoulé !</h2>
-      <p class="score-sub" id="score-sub">Voici tes résultats</p>
+      <p class="score-eyebrow">Session terminée</p>
+      <h2 class="score-title" id="score-headline">—</h2>
+      <p class="score-sub" id="score-sub">—</p>
 
       <div class="score-grid">
         <div class="score-block">
@@ -106,21 +90,26 @@
         </div>
       </div>
 
-      <button class="primary-btn" data-nav="home">Retour à l'accueil</button>
+      <button class="primary-btn" id="score-back-btn">Retour</button>
     </div>
   </div>
 
 
-  <!-- ==================== FLASHCARDS (shared) ==================== -->
-  <div id="screen-flashcards" class="screen">
-    <div class="nav-bar">
-      <button class="back-btn" data-back="home">‹ Retour</button>
-      <h2 id="flashcards-title" class="nav-title">Cabinets</h2>
-      <div class="nav-right-spacer"></div>
+  <!-- ==================== FLASH CARDS ==================== -->
+  <div id="screen-flashcards" class="screen tab-screen">
+    <div class="screen-header">
+      <h1 class="screen-title">Flash cards</h1>
+    </div>
+
+    <div class="segment-wrapper">
+      <div class="segment-control">
+        <button class="segment-btn active" data-deck="cabinets">Cabinets</button>
+        <button class="segment-btn" data-deck="chiffres">Chiffres</button>
+      </div>
     </div>
 
     <div class="flashcards-body">
-      <p class="tap-hint">Tapez la carte pour la retourner</p>
+      <p class="tap-hint">Touchez la carte pour la retourner</p>
 
       <div id="card-scene" class="card-scene" role="button" aria-label="Retourner la carte" tabindex="0">
         <div id="card" class="card">
@@ -139,9 +128,36 @@
         <span id="card-counter-text">Carte 1</span>
       </div>
 
-      <button id="next-card-btn" class="primary-btn">Suivant →</button>
+      <button id="next-card-btn" class="primary-btn">Suivant</button>
     </div>
   </div>
+
+
+  <!-- ==================== TAB BAR ==================== -->
+  <nav class="tab-bar" id="tab-bar">
+    <button class="tab-btn active" data-tab="todo">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+      </svg>
+      <span class="tab-label">To Do</span>
+    </button>
+
+    <button class="tab-btn" data-tab="calcul">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="2.5"/>
+        <path d="M8 8h8M8 12h5M8 16h3"/>
+      </svg>
+      <span class="tab-label">Calculs</span>
+    </button>
+
+    <button class="tab-btn" data-tab="flashcards">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2.5"/>
+        <path d="M7 7V5.5A2.5 2.5 0 019.5 3h5A2.5 2.5 0 0117 5.5V7"/>
+      </svg>
+      <span class="tab-label">Flash cards</span>
+    </button>
+  </nav>
 
 
   <script src="data.js"></script>
